@@ -1,0 +1,48 @@
+[project]
+name = "ai-kits-by-ali"
+dynamic = ["version"]
+description = "Choose, install and manage AI Kits by Ali: small open-source AI toolkits that publish their accuracy and cost."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Ali Haider"}]
+keywords = ["ai-toolkit", "agent-skills", "claude-code", "codex", "llm", "installer"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.urls]
+"All kits" = "https://learnaiwithali.com/ai-kits/"
+Homepage = "https://github.com/AliHaider5577/ai-kits"
+
+[project.scripts]
+ai-kits = "ai_kits.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+version = {attr = "ai_kits.__version__"}
+
+[tool.setuptools.package-data]
+ai_kits = ["skill/SKILL.md"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
